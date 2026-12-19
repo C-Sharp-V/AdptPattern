@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="AdptPattern/AdptPattern.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Test/AdptPattern.Test/AdptPattern.Test.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Test/AdptPattern.Analyzer.Test/AdptPattern.Analyzer.Test.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>
