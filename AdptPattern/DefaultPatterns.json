@@ -1,0 +1,805 @@
+{
+  "FormatVersion": "1.0",
+  "Patterns": [
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|R|\"/> is null.",
+      "Condition": "|R| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> was outside the bounds of <paramref name=\"|P2|\"/>, or <paramref name=\"|P3|\"/> was negative, or the range specified by the combination of <paramref name=\"|P1|\"/> and <paramref name=\"|P3|\"/> exceed the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P3| >= 0 && |P1| + |P3| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is outside the bounds of <paramref name=\"|P2|\"/>. -or- <paramref name=\"|P3|\"/> is negative. -or- The range specified by the combination of <paramref name=\"|P1|\"/> and <paramref name=\"|P3|\"/> exceeds the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P3| >= 0 && |P1| + |P3| <= |P2|.Length"
+    },
+    {
+      "Pattern": "The sum of <paramref name=\"|P1|\"/> and <paramref name=\"|P2|\"/> is larger than the <paramref name=\"|P3|\"/> length.",
+      "Condition": "|P1| + |P2| <= |P3|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is negative.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is negative or zero.",
+      "Condition": "|P1| > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is negative, or is greater than the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is negative.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is a null reference (Nothing in Visual Basic).",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a null reference (Nothing in Visual Basic).",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> does not support reading.",
+      "Condition": "|P1|.CanRead"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is null. -or- The <paramref name=\"|P2|\"/> parameter is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> value is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is null. -or- The <paramref name=\"|P2|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is &lt; 0 or &gt; <paramref name=\"|P2|\"/> length. -or- <paramref name=\"|P3|\"/> is &lt; 0 or &gt; <paramref name=\"|P2|\"/> length minus <paramref name=\"|P1|\"/>.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length && |P3| >= 0 && |P3| <= |P2|.Length - |P1|"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter cannot be null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is less than zero.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1, which represents an infinite time-out.",
+      "Condition": "|P1| >= -1"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array is null. -or- The <paramref name=\"|P2|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not derived from <see cref=\"T:System.Attribute\" />.",
+      "Condition": "|P1|.IsSubclassOf(typeof(System.Attribute))"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>.<see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> is null or <see cref=\"F:System.String.Empty\" />.",
+      "Condition": "!string.IsNullOrEmpty(|P1|.Name)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> or <paramref name=\"|P3|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a null reference.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P2|\"/> is null. -or- <paramref name=\"|P3|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array contains a null value. -or- The <paramref name=\"|P1|\"/> array is empty.",
+      "Condition": "|P1|.Length > 0 && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is an empty string.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see langword=\"Nothing\" /> or an empty string.",
+      "Condition": "!string.IsNullOrEmpty(|P1|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P2|\"/> is zero.",
+      "Condition": "|P1| is not null && |P2| != 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.String.Empty\" />.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> or <paramref name=\"|P3|\"/> or <paramref name=\"|P4|\"/> or <paramref name=\"|P5|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null && |P4| is not null && |P5| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array is empty or contains a null value.",
+      "Condition": "|P1|.Length > 0 && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= |P2|"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a null or empty <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" />.",
+      "Condition": "!string.IsNullOrEmpty(|P1|.Name)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero or greater than the length of <paramref name=\"|P2|\"/> minus 1.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length - 1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null (<see langword=\"Nothing\" />). -or- <paramref name=\"|P2|\"/> is null (<see langword=\"Nothing\" />).",
+      "Condition": "|P1| != null && |P2| != null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0. -or- <paramref name=\"|P2|\"/> is less than 0.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> was null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a zero-length string.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not an <see cref=\"T:System.Enum\" />.",
+      "Condition": "|P1|.IsEnum"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is <see langword=\"Nothing\" /> or an empty string.",
+      "Condition": "!string.IsNullOrEmpty(|P1|) && !string.IsNullOrEmpty(|P2|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null (<see langword=\"Nothing\" />).",
+      "Condition": "|P1| != null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array is null. -or- <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> is null (Nothing in Visual Basic).",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<para> <paramref name=\"|P1|\"/> has a <see cref=\"P:System.ReadOnlySpan`1.Length\" /> in excess of 255 bytes.</para>",
+      "Condition": "|P1|.Length <= 255"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0. -or- <paramref name=\"|P1|\"/> is greater than the length of <paramref name=\"|P2|\"/>. -or- <paramref name=\"|P3|\"/> is less than 0. -or- <paramref name=\"|P3|\"/> is greater than the length of <paramref name=\"|P2|\"/> minus the value of the <paramref name=\"|P1|\"/> parameter.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length && |P3| >= 0 && |P3| <= |P2|.Length - |P1|"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 1.",
+      "Condition": "|P1| >= 1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null (Nothing in Visual Basic) or <paramref name=\"|P2|\"/> is null (Nothing in Visual Basic).",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The size of <paramref name=\"|P1|\"/> exceeds 65500 bytes.",
+      "Condition": "|P1|.Length <= 65500"
+    },
+    {
+      "Pattern": "<para> <paramref name=\"|P1|\"/> is null.</para> <para>-or-</para> <para> <paramref name=\"|P2|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that is null.</para>",
+      "Condition": "|P1| is not null && |P2|.Name is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a length in excess of 255 bytes.",
+      "Condition": "|P1|.Length <= 255"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1 milliseconds, which represents an infinite time-out. -or- <paramref name=\"|P1|\"/> is greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see>.",
+      "Condition": "(|P1| >= System.TimeSpan.Zero || |P1| == System.Threading.Timeout.InfiniteTimeSpan) && |P1|.TotalMilliseconds <= int.MaxValue"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero. -or- <paramref name=\"|P2|\"/> is less than zero.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is null. -or- The <paramref name=\"|P2|\"/> argument is null. -or- The <paramref name=\"|P3|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument was null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array contains a null value or is empty.",
+      "Condition": "|P1|.Length > 0 && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> parameter is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that's empty.",
+      "Condition": "|P1|.Name != string.Empty"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.IntPtr.Zero\" />.",
+      "Condition": "|P1| != default"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than or equal to zero.",
+      "Condition": "|P1| > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array is null. -or- The <paramref name=\"|P2|\"/> argument is null. -or- The <paramref name=\"|P3|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is an empty string (\"\").",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is null. -or- The length of the <paramref name=\"|P1|\"/> parameter is 0.",
+      "Condition": "|P1| is not null && |P1|.Length > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter was null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> &lt; 0.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than -120000. -or- <paramref name=\"|P1|\"/> is greater than 120000.",
+      "Condition": "|P1| >= -120000 && |P1| <= 120000"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P1|\"/> is equal to <see cref=\"F:System.IO.Stream.Null\" />.",
+      "Condition": "|P1| is not null && |P1| != System.IO.Stream.Null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that is empty or null.",
+      "Condition": "!string.IsNullOrEmpty(|P1|.Name)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that is empty.",
+      "Condition": "|P1|.Name != string.Empty"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that is null.",
+      "Condition": "|P1|.Name is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is equal to <see cref=\"F:System.Double.NaN\" />.",
+      "Condition": "!double.IsNaN(|P1|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero or greater than the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is negative or greater than the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P1|\"/> is a zero-length string. -or- <paramref name=\"|P1|\"/> is longer than 512 characters.",
+      "Condition": "|P1| is not null && |P1|.Length > 0 && |P1|.Length <= 512"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is zero.",
+      "Condition": "|P1| != 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is a zero-length string.",
+      "Condition": "|P1|.Length > 0 && |P2|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null. -or- One or more elements of <paramref name=\"|P2|\"/> are null.",
+      "Condition": "|P1| is not null && |P2| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> or <paramref name=\"|P3|\"/> is a null reference (Nothing in Visual Basic).",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> and <paramref name=\"|P2|\"/> parameters must be greater than or equal to zero.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is null. -or- The <paramref name=\"|P2|\"/> argument is null. -or- The <paramref name=\"|P3|\"/> argument is null. -or- The <paramref name=\"|P4|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null && |P4| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> is null. -or- The <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is negative.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "The length of <paramref name=\"|P1|\"/> is greater than 255 characters.",
+      "Condition": "|P1|.Length <= 255"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is either null or <see langword=\"String.Empty\" />.",
+      "Condition": "!string.IsNullOrEmpty(|P1|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than or equal to zero, except for -1, which is allowed to indicate the default buffer size.",
+      "Condition": "|P1| > 0 || |P1| == -1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not in range [0, 0xffff].",
+      "Condition": "|P1| >= 0 && |P1| <= 0xffff"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not zero or a positive number.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null .",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null or is an empty string (\"\").",
+      "Condition": "!string.IsNullOrEmpty(|P1|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null or is an empty string (\"\"). -or- <paramref name=\"|P2|\"/> is null.",
+      "Condition": "!string.IsNullOrEmpty(|P1|) && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P2|\"/> is null. -or- One of the elements in <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- One or more elements of <paramref name=\"|P2|\"/> are null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null. -or- An element of <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> or <paramref name=\"|P3|\"/> or <paramref name=\"|P4|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null && |P4| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> object is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is less than or equal to zero.",
+      "Condition": "|P1| > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is null. -or- One or more of the objects in the <paramref name=\"|P1|\"/> array is null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "The value of the <paramref name=\"|P1|\"/> parameter is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<para> <paramref name=\"|P1|\"/> is null.</para> <para>-or-</para> <para> <paramref name=\"|P2|\"/> is null.</para>",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> equals the length of <paramref name=\"|P2|\"/> minus 1.",
+      "Condition": "|P1| != |P2|.Length - 1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.String.Empty\" />. -or- <paramref name=\"|P2|\"/> is <see cref=\"F:System.String.Empty\" />.",
+      "Condition": "|P1|.Length > 0 && |P2|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1 milliseconds, which represents an infinite time-out period. -or- <paramref name=\"|P1|\"/> is greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see>.",
+      "Condition": "(|P1| >= System.TimeSpan.Zero || |P1| == System.Threading.Timeout.InfiniteTimeSpan) && |P1|.TotalMilliseconds <= int.MaxValue"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a null reference (<see langword=\"Nothing\" /> in Visual Basic).",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than -1.",
+      "Condition": "|P1| >= -1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 1. -or- <paramref name=\"|P2|\"/> is less than 0.",
+      "Condition": "|P1| >= 1 && |P2| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than or equal to 0.",
+      "Condition": "|P1| > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than or equal to zero. -or- <paramref name=\"|P2|\"/> is less than or equal to zero. -or- <paramref name=\"|P1|\"/> is greater than or equal to <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| > 0 && |P2| > 0 && |P1| < |P2|"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not 2, 8, 10, or 16.",
+      "Condition": "|P1| == 2 || |P1| == 8 || |P1| == 10 || |P1| == 16"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is not zero or a positive value. -or- <paramref name=\"|P2|\"/> is not a positive value.",
+      "Condition": "|P1| >= 0 && |P2| > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- <paramref name=\"|P2|\"/> is null. -or- One of the elements in the <paramref name=\"|P2|\"/> array is null.",
+      "Condition": "|P1| is not null && |P2| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- An element of <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- One of the elements in <paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null (<see langword=\"Nothing\" />).",
+      "Condition": "|P1| != null && |P2| != null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>, <paramref name=\"|P2|\"/> or <paramref name=\"|P3|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>'s <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> is an empty string.",
+      "Condition": "|P1|.Name != string.Empty"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>'s <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> is null.",
+      "Condition": "|P1|.Name is not null"
+    },
+    {
+      "Pattern": "An element of <paramref name=\"|P1|\"/> is null.",
+      "Condition": "!System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "Either <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is a 0-length array or contains a null element.",
+      "Condition": "|P1|.Length > 0 && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> must be positive.",
+      "Condition": "|P1| > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> parameter is negative and is not equal to <see cref=\"F:System.Threading.Timeout.Infinite\" />.",
+      "Condition": "(|P1| >= 0 || |P1| == System.Threading.Timeout.Infinite) && (|P2| >= 0 || |P2| == System.Threading.Timeout.Infinite)"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter cannot be empty array.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is less than 0. -or- The <paramref name=\"|P2|\"/> parameter is less than 0.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter length is 0 (zero).",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "The <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> property of <paramref name=\"|P1|\"/> is either null or <see cref=\"F:System.String.Empty\" />.",
+      "Condition": "!string.IsNullOrEmpty(|P1|.Name)"
+    },
+    {
+      "Pattern": "The parameter <paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "The specified <paramref name=\"|P1|\"/> argument was null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<para> <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null.</para> <para>-or-</para> <para> <paramref name=\"|P3|\"/> has a <see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> that is null.</para>",
+      "Condition": "|P1| is not null && |P2| is not null && |P3|.Name is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.String.Empty\" /> (\"\").",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.String.Empty\" /> (\"\"). -or- <paramref name=\"|P2|\"/> is <see cref=\"F:System.String.Empty\" /> (\"\").",
+      "Condition": "|P1|.Length > 0 && |P2|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1 milliseconds, which represents an infinite time-out -or- timeout is greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see>.",
+      "Condition": "(|P1| >= System.TimeSpan.Zero || |P1| == System.Threading.Timeout.InfiniteTimeSpan) && |P1|.TotalMilliseconds <= int.MaxValue"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number.",
+      "Condition": "|P1| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is either null or <see cref=\"F:System.String.Empty\" />.",
+      "Condition": "!string.IsNullOrEmpty(|P1|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is greater than <see cref=\"F:System.UInt16.MaxValue\">UInt16.MaxValue</see>.",
+      "Condition": "|P1| <= ushort.MaxValue"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is greater than or equal to the length of <paramref name=\"|P2|\"/> minus 3, and is less than or equal to the length of <paramref name=\"|P2|\"/> minus 1.",
+      "Condition": "!(|P1| >= |P2|.Length - 3 && |P1| <= |P2|.Length - 1)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is greater than or equal to the length of <paramref name=\"|P2|\"/> minus 7, and is less than or equal to the length of <paramref name=\"|P2|\"/> minus 1.",
+      "Condition": "!(|P1| >= |P2|.Length - 7 && |P1| <= |P2|.Length - 1)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than <see cref=\"F:System.DateTime.MinValue\">DateTime.MinValue</see> or greater than <see cref=\"F:System.DateTime.MaxValue\">DateTime.MaxValue</see>.",
+      "Condition": "|P1| >= System.DateTime.MinValue.Ticks && |P1| <= System.DateTime.MaxValue.Ticks"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than <see langword=\"0\" /> or greater than the length of the <paramref name=\"|P2|\"/> array. -or- <paramref name=\"|P3|\"/> is less than <see langword=\"0\" />, or <paramref name=\"|P3|\"/> + <paramref name=\"|P1|\"/> is greater than the length of the <paramref name=\"|P2|\"/> array.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length && |P3| >= 0 && |P3| + |P1| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0 or greater than 28.",
+      "Condition": "|P1| >= 0 && |P1| <= 28"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0.1. -or- <paramref name=\"|P1|\"/> is greater than 1.0.",
+      "Condition": "|P1| >= 0.1f && |P1| <= 1.0f"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 1 or greater than 13.",
+      "Condition": "|P1| >= 1 && |P1| <= 13"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than -1 or greater than 65,535.",
+      "Condition": "|P1| >= -1 && |P1| <= 65535"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero. -or- <paramref name=\"|P1|\"/> is greater than the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1| >= 0 && |P1| <= |P2|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero. -or- <paramref name=\"|P2|\"/> is less than 0.1. -or- <paramref name=\"|P2|\"/> is greater than 1.0.",
+      "Condition": "|P1| >= 0 && |P2| >= 0.1f && |P2| <= 1.0f"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null (<see langword=\"Nothing\" /> in Visual Basic .NET).",
+      "Condition": "|P1| != null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null and <paramref name=\"|P2|\"/> is greater than 0.",
+      "Condition": "|P1| != null || |P2| <= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null, but <paramref name=\"|P2|\"/> does not equal <see langword=\"0\" />.",
+      "Condition": "|P1| is not null || |P2| == 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- Any element of <paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is null. -or- Any of the elements of the <paramref name=\"|P2|\"/> array is null.",
+      "Condition": "|P1| is not null && !System.Linq.Enumerable.Contains(|P2|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is the empty string (\"\").",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is <see langword=\"Nothing\" />.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is empty.",
+      "Condition": "|P1|.Length > 0 && |P2|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is less than 0.",
+      "Condition": "|P1| >= 0 && |P2| >= 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is the empty string.",
+      "Condition": "|P1|.Length > 0 && |P2|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> specifies a negative value other than -1 milliseconds.",
+      "Condition": "|P1| >= System.TimeSpan.Zero || |P1| == System.Threading.Timeout.InfiniteTimeSpan"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>.<see cref=\"P:System.Security.Cryptography.HashAlgorithmName.Name\" /> is null or an empty string.",
+      "Condition": "!string.IsNullOrEmpty(|P1|.Name)"
+    },
+    {
+      "Pattern": "If <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null"
+    },
+    {
+      "Pattern": "Length of <paramref name=\"|P1|\"/> is zero or is greater than 1023.",
+      "Condition": "|P1|.Length > 0 && |P1|.Length <= 1023"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> argument is null. -or- The <paramref name=\"|P2|\"/> argument is null. -or- The <paramref name=\"|P3|\"/> argument is null. -or- The <paramref name=\"|P4|\"/> argument is null. -or- The <paramref name=\"|P5|\"/> argument is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null && |P4| is not null && |P5| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> array is null. -or- <paramref name=\"|P2|\"/> is null. -or- <paramref name=\"|P3|\"/> is null.",
+      "Condition": "|P1| is not null && |P2| is not null && |P3| is not null"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> or <paramref name=\"|P2|\"/> parameter is less than or equal to zero.",
+      "Condition": "|P1| > 0 && |P2| > 0"
+    },
+    {
+      "Pattern": "The <paramref name=\"|P1|\"/> parameter is a null reference (<see langword=\"Nothing\" /> in Visual Basic).",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "The length of <paramref name=\"|P1|\"/> is less than 2.",
+      "Condition": "|P1|.Length >= 2"
+    },
+    {
+      "Pattern": "The length of <paramref name=\"|P1|\"/> isn't equal to the length of <paramref name=\"|P2|\"/>.",
+      "Condition": "|P1|.Length == |P2|.Length"
+    },
+    {
+      "Pattern": "The value of <paramref name=\"|P1|\"/> is null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "There are one or more null elements in <paramref name=\"|P1|\"/>.",
+      "Condition": "!System.Linq.Enumerable.Contains(|P1|, null)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> &lt; 0 or <paramref name=\"|P1|\"/> &gt; 0x00000000FFFFFFFF",
+      "Condition": "|P1| >= 0 && |P1| <= 0x00000000FFFFFFFF"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> &lt; 0, or <paramref name=\"|P2|\"/> &lt; 0, or <paramref name=\"|P2|\"/> &gt; <paramref name=\"|P3|\"/>.Length- <paramref name=\"|P1|\"/>.",
+      "Condition": "|P1| >= 0 && |P2| >= 0 && |P2| <= |P3|.Length - |P1|"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> + <paramref name=\"|P2|\"/> is greater than the length of <paramref name=\"|P3|\"/>.",
+      "Condition": "|P1| + |P2| <= |P3|.Length"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> = 0.",
+      "Condition": "|P1| != 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> cannot be null.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <c>null</c>.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <code>null</code>.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see cref=\"F:System.IntPtr.Zero\" /> or <paramref name=\"|P2|\"/> is null.",
+      "Condition": "|P1| != System.IntPtr.Zero && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is <see langword=\"Nothing\" />. -or- <paramref name=\"|P2|\"/> is <see langword=\"Nothing\" /> or an empty string.",
+      "Condition": "|P1| is not null && !string.IsNullOrEmpty(|P2|)"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1 milliseconds, which represents an infinite time-out. -or- The number of milliseconds in <paramref name=\"|P1|\"/> is greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see>.",
+      "Condition": "(|P1| >= System.TimeSpan.Zero || |P1| == System.Threading.Timeout.InfiniteTimeSpan) && |P1|.TotalMilliseconds <= int.MaxValue"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a negative number other than -1, which represents an infinite timeout. -or- <paramref name=\"|P1|\"/> is greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see>.",
+      "Condition": "|P1| >= -1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is a null string.",
+      "Condition": "|P1| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is an array with no elements.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is an empty array.",
+      "Condition": "|P1|.Length > 0"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is an empty string or <paramref name=\"|P2|\"/> is <see langword=\"Nothing\" />.",
+      "Condition": "|P1|.Length > 0 && |P2| is not null"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is below 1.",
+      "Condition": "|P1| >= 1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0 or greater than 15.",
+      "Condition": "|P1| >= 0 && |P1| <= 15"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0 or greater than 32,767.",
+      "Condition": "|P1| >= 0 && |P1| <= 32767"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 0 or greater than 6.",
+      "Condition": "|P1| >= 0 && |P1| <= 6"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 1 or greater than 60.",
+      "Condition": "|P1| >= 1 && |P1| <= 60"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than 1 or greater than 9999.",
+      "Condition": "|P1| >= 1 && |P1| <= 9999"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than -120,000 or greater than 120,000.",
+      "Condition": "|P1| >= -120000 && |P1| <= 120000"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than zero or greater than 65535.",
+      "Condition": "|P1| >= 0 && |P1| <= 65535"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/> is less than <code>-1</code>.",
+      "Condition": "|P1| >= -1"
+    },
+    {
+      "Pattern": "<paramref name=\"|P1|\"/>, after its conversion to an integer millisecond value, represents a value that is less than <code>-1</code> milliseconds or greater than <see cref=\"F:System.Int32.MaxValue\">Int32.MaxValue</see> milliseconds.",
+      "Condition": "(long)|P1|.TotalMilliseconds >= -1 && (long)|P1|.TotalMilliseconds <= int.MaxValue"
+    }
+  ]
+}
