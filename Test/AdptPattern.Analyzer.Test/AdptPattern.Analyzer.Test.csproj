@@ -3,7 +3,7 @@
     <!-- Runs the netstandard2.0 build of the library on .NET Framework, as the analyzer does in Visual Studio. -->
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFrameworks>net481</TargetFrameworks>
+        <TargetFrameworks>net48</TargetFrameworks>
         <LangVersion>14</LangVersion>
         <Nullable>enable</Nullable>
         <Platforms>x64</Platforms>
