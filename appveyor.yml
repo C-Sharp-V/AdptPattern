@@ -76,11 +76,44 @@ before_test:
       }
   # Each test project runs on its own: run together, both would write the same coverage file.
   # The analyzer tests run the netstandard2.0 build on .NET Framework, as the analyzer does: their coverage is not part of the report.
-  # Temporary: the filter excludes all analyzer tests, to find whether dotnet test starts without them. With no test to run, it fails with exit code 8.
+  # Temporary: each step has a time limit and shows when it starts and ends, to find which one hangs.
+  - ps: |
+      @'
+      $ErrorActionPreference = 'Stop'
+      $Project = "./Test/$env:APPVEYOR_PROJECT_NAME"
+      $Options = "-c $env:CONFIGURATION -p:Platform=x64"
+      $LogFolder = Join-Path (Get-Location) 'AnalyzerTestLog'
+
+      function Write-Step([string]$Text) {
+        Write-Host "[$([DateTime]::UtcNow.ToString('HH:mm:ss.fff'))] *** $Text"
+      }
+
+      function Invoke-Step([string]$Name, [string]$Arguments, [int]$Seconds) {
+        Write-Step "$Name started: dotnet $Arguments"
+        $Process = Start-Process dotnet -ArgumentList $Arguments -NoNewWindow -PassThru
+        $null = $Process.Handle    # Without this, ExitCode is not available after the process has exited.
+
+        if (-not $Process.WaitForExit($Seconds * 1000)) {
+          Write-Step "$Name HANGS: still running after $Seconds seconds. Processes:"
+          Get-CimInstance Win32_Process -Filter "Name like '%dotnet%' or Name like '%Test%' or Name like '%MSBuild%' or Name like '%VBCSCompiler%' or Name like '%CodeCoverage%'" |
+            ForEach-Object { Write-Host "$($_.ProcessId) (parent $($_.ParentProcessId)), started $($_.CreationDate.ToUniversalTime().ToString('HH:mm:ss')): $($_.CommandLine)" }
+          Get-ChildItem $LogFolder -Filter *.diag -ErrorAction SilentlyContinue |
+            ForEach-Object { Write-Step "End of $($_.Name)"; Get-Content $_.FullName -Tail 150 | Out-Host }
+          taskkill /T /F /PID $Process.Id | Out-Host
+          exit 1
+        }
+
+        Write-Step "$Name ended with exit code $($Process.ExitCode)"
+        if ($Process.ExitCode -ne 0) { exit 1 }
+      }
+
+      Invoke-Step 'Library tests' "test --project $Project.Test $Options --output Detailed --results-directory . --coverage --coverage-output-format cobertura --coverage-output Coverage-$env:APPVEYOR_PROJECT_NAME.xml" 300
+      Invoke-Step 'Analyzer tests build' "build $Project.Analyzer.Test $Options" 120
+      Invoke-Step 'Analyzer tests' "test --no-build --project $Project.Analyzer.Test $Options --output Detailed --diagnostic --diagnostic-synchronous-write --diagnostic-output-directory `"$LogFolder`"" 120
+      '@ | Set-Content run-tests.ps1
   - |-
     printf "@echo ************************************************************** Starting Tests..\n" > run-tests.bat
-    printf "dotnet test --project ./Test/%APPVEYOR_PROJECT_NAME%.Test -c %CONFIGURATION% -p:Platform=x64 --output Detailed --results-directory . --coverage --coverage-output-format cobertura --coverage-output Coverage-%APPVEYOR_PROJECT_NAME%.xml || exit /b 1\n" >> run-tests.bat
-    printf "dotnet test --project ./Test/%APPVEYOR_PROJECT_NAME%.Analyzer.Test -c %CONFIGURATION% -p:Platform=x64 --output Detailed --filter TestCategory!=Analyzer || exit /b 1\n" >> run-tests.bat
+    printf "powershell -NoProfile -ExecutionPolicy Bypass -File run-tests.ps1 || exit /b 1\n" >> run-tests.bat
   - |-
     printf ".\packages\CodecovUploader.%codecov_uploader_version%\Tools\Codecov.exe -f ""Coverage-%APPVEYOR_PROJECT_NAME%.xml""\n" > after-test.bat
     printf ".\packages\ReportGenerator.%report_generator_version%\Tools\Net8.0\ReportGenerator.exe ""-reports:Coverage-%APPVEYOR_PROJECT_NAME%.xml"" -targetdir:.\CoverageReports ""-assemblyfilters:-Microsoft*;+CSharpV.Adpt.Pattern"" ""-filefilters:-*.g.cs;-*C-Sharp-V.StrykerTools*"" -reporttypes:textsummary || exit /b 1\n" >> after-test.bat
