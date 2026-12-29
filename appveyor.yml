@@ -88,17 +88,52 @@ before_test:
         Write-Host "[$([DateTime]::UtcNow.ToString('HH:mm:ss.fff'))] *** $Text"
       }
 
-      function Invoke-Step([string]$Name, [string]$Arguments, [int]$Seconds) {
-        Write-Step "$Name started: dotnet $Arguments"
-        $Process = Start-Process dotnet -ArgumentList $Arguments -NoNewWindow -PassThru
+      function Write-Info([string]$Title, [scriptblock]$Command) {
+        Write-Step $Title
+        try { & $Command | Out-String -Width 300 | Write-Host } catch { Write-Host "Failed: $_" }
+      }
+
+      function Write-HangInfo {
+        $ErrorActionPreference = 'Continue'
+        $TestProcess = Get-Process "$env:APPVEYOR_PROJECT_NAME.Analyzer.Test" -ErrorAction SilentlyContinue | Select-Object -First 1
+
+        Write-Info 'Processes' { Get-CimInstance Win32_Process | Sort-Object CreationDate | Select-Object -Last 40 | Format-Table ProcessId, ParentProcessId, CreationDate, Name -AutoSize }
+        Write-Info 'Windows' { Get-Process | Where-Object { $_.MainWindowTitle } | Format-Table Id, ProcessName, MainWindowTitle -AutoSize }
+        Write-Info 'Error events' { Get-WinEvent -FilterHashtable @{ LogName = 'Application', 'System'; Level = 1, 2, 3; StartTime = (Get-Date).AddMinutes(-10) } -MaxEvents 15 -ErrorAction SilentlyContinue | Format-List TimeCreated, ProviderName, Id, Message }
+
+        if ($TestProcess) {
+          $Id = $TestProcess.Id
+          Write-Info "Test program $Id" { $TestProcess | Format-List StartTime, TotalProcessorTime, WorkingSet64, Responding }
+          Write-Info 'Threads' { $TestProcess.Threads | Format-Table Id, ThreadState, WaitReason, TotalProcessorTime -AutoSize }
+          Write-Info 'Modules' { $TestProcess.Modules | Format-Table ModuleName, FileVersion, FileName -AutoSize }
+          Write-Info 'Connections' { Get-NetTCPConnection -OwningProcess $Id -ErrorAction SilentlyContinue | Format-Table RemoteAddress, RemotePort, State -AutoSize }
+
+          $Debugger = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64\cdb.exe"
+          if (Test-Path $Debugger) {
+            Write-Step 'Stacks'
+            $Commands = '.loadby sos clr; ~*k 40; ~*e !clrstack; qd'
+            $Symbols = "srv*$LogFolder\symbols*https://msdl.microsoft.com/download/symbols"
+            $DebuggerProcess = Start-Process $Debugger -ArgumentList "-p $Id -y `"$Symbols`" -c `"$Commands`"" -NoNewWindow -PassThru
+            if (-not $DebuggerProcess.WaitForExit(120000)) { taskkill /T /F /PID $DebuggerProcess.Id | Out-Host }
+          } else {
+            Write-Step 'Stacks not available: cdb.exe is not installed.'
+          }
+        } else {
+          Write-Step 'The test program is not running.'
+        }
+
+        Get-ChildItem $LogFolder -Filter *.diag -ErrorAction SilentlyContinue |
+          ForEach-Object { Write-Step "End of $($_.Name)"; Get-Content $_.FullName -Tail 60 | Out-Host }
+      }
+
+      function Invoke-Step([string]$Name, [string]$Program, [string]$Arguments, [int]$Seconds) {
+        Write-Step "$Name started: $Program $Arguments"
+        $Process = Start-Process $Program -ArgumentList $Arguments -NoNewWindow -PassThru
         $null = $Process.Handle    # Without this, ExitCode is not available after the process has exited.
 
         if (-not $Process.WaitForExit($Seconds * 1000)) {
-          Write-Step "$Name HANGS: still running after $Seconds seconds. Processes:"
-          Get-CimInstance Win32_Process -Filter "Name like '%dotnet%' or Name like '%Test%' or Name like '%MSBuild%' or Name like '%VBCSCompiler%' or Name like '%CodeCoverage%'" |
-            ForEach-Object { Write-Host "$($_.ProcessId) (parent $($_.ParentProcessId)), started $($_.CreationDate.ToUniversalTime().ToString('HH:mm:ss')): $($_.CommandLine)" }
-          Get-ChildItem $LogFolder -Filter *.diag -ErrorAction SilentlyContinue |
-            ForEach-Object { Write-Step "End of $($_.Name)"; Get-Content $_.FullName -Tail 150 | Out-Host }
+          Write-Step "$Name HANGS: still running after $Seconds seconds."
+          Write-HangInfo
           taskkill /T /F /PID $Process.Id | Out-Host
           exit 1
         }
@@ -107,9 +142,23 @@ before_test:
         if ($Process.ExitCode -ne 0) { exit 1 }
       }
 
-      Invoke-Step 'Library tests' "test --project $Project.Test $Options --output Detailed --results-directory . --coverage --coverage-output-format cobertura --coverage-output Coverage-$env:APPVEYOR_PROJECT_NAME.xml" 300
-      Invoke-Step 'Analyzer tests build' "build $Project.Analyzer.Test $Options" 120
-      Invoke-Step 'Analyzer tests' "test --no-build --project $Project.Analyzer.Test $Options --output Detailed --diagnostic --diagnostic-synchronous-write --diagnostic-output-directory `"$LogFolder`"" 120
+      Write-Info 'Windows version' { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Format-List ProductName, DisplayVersion, CurrentBuild, UBR }
+      Write-Info '.NET Framework version' { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' | Format-List Version, Release }
+      Write-Info 'Last Windows updates' { Get-HotFix | Sort-Object InstalledOn | Select-Object -Last 8 | Format-Table HotFixID, Description, InstalledOn -AutoSize }
+      foreach ($Server in 'crl.microsoft.com', 'ctldl.windowsupdate.com', 'ocsp.digicert.com') {
+        $Client = New-Object System.Net.Sockets.TcpClient
+        try { $IsConnected = $Client.ConnectAsync($Server, 80).Wait(5000) } catch { $IsConnected = $false }
+        $Client.Dispose()
+        Write-Step "Connection to ${Server}: $IsConnected"
+      }
+
+      $LogOptions = "--output Detailed --diagnostic --diagnostic-synchronous-write --diagnostic-output-directory `"$LogFolder`""
+      $TestProgram = "$Project.Analyzer.Test/bin/x64/$env:CONFIGURATION/net481/win-x64/$env:APPVEYOR_PROJECT_NAME.Analyzer.Test.exe"
+
+      Invoke-Step 'Library tests' dotnet "test --project $Project.Test $Options --output Detailed --results-directory . --coverage --coverage-output-format cobertura --coverage-output Coverage-$env:APPVEYOR_PROJECT_NAME.xml" 300
+      Invoke-Step 'Analyzer tests build' dotnet "build $Project.Analyzer.Test $Options" 120
+      Invoke-Step 'Analyzer test program' $TestProgram $LogOptions 60
+      Invoke-Step 'Analyzer tests' dotnet "test --no-build --project $Project.Analyzer.Test $Options $LogOptions" 120
       '@ | Set-Content run-tests.ps1
   - |-
     printf "@echo ************************************************************** Starting Tests..\n" > run-tests.bat
