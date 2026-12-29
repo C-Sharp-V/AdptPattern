@@ -9,7 +9,6 @@ using Microsoft.CodeAnalysis;
 using NUnit.Framework;
 
 [TestFixture]
-[Category("Analyzer")]
 internal sealed class RoslynConversionTests
 {
     private const string MemberElementName = "member";
