@@ -146,7 +146,7 @@ public sealed partial class PatternList
 
         while (Position < condition.Length)
         {
-            if (TryReadPlaceholder(condition, Position, out string Placeholder))
+            if (condition[Position] == '|' && TryReadPlaceholder(condition, Position, out string Placeholder))
             {
                 _ = Builder.Append(RenumberPlaceholder(Placeholder, referencedParameterList, hasReceiver, UnknownPlaceholderList));
                 Position += Placeholder.Length;
@@ -164,8 +164,7 @@ public sealed partial class PatternList
 
     private static bool TryReadPlaceholder(string text, int index, out string placeholder)
     {
-        // Stryker disable once Conditional : a text that doesn't start with '|' is not a placeholder, the check only avoids a search at each character.
-        int End = text[index] == '|' ? text.IndexOf('|', index + 1) : -1;
+        int End = text.IndexOf('|', index + 1);
 
         placeholder = End.IsFound ? text[index..(End + 1)] : string.None;
         return placeholder == PatternNormalizer.ReceiverPlaceholder || PatternNormalizer.IsParameterPlaceholder(placeholder.AsSpan());
