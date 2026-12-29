@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis;
 using NUnit.Framework;
 
 [TestFixture]
+[Category("Analyzer")]
 internal sealed class BackgroundLoadingTests
 {
     // A pattern file as the analyzer would read it from the additional files of a project, with the quotes of the pattern escaped for JSON.

@@ -76,10 +76,11 @@ before_test:
       }
   # Each test project runs on its own: run together, both would write the same coverage file.
   # The analyzer tests run the netstandard2.0 build on .NET Framework, as the analyzer does: their coverage is not part of the report.
+  # Temporary: the filter excludes all analyzer tests, to find whether dotnet test starts without them. With no test to run, it fails with exit code 8.
   - |-
     printf "@echo ************************************************************** Starting Tests..\n" > run-tests.bat
     printf "dotnet test --project ./Test/%APPVEYOR_PROJECT_NAME%.Test -c %CONFIGURATION% -p:Platform=x64 --output Detailed --results-directory . --coverage --coverage-output-format cobertura --coverage-output Coverage-%APPVEYOR_PROJECT_NAME%.xml || exit /b 1\n" >> run-tests.bat
-    printf "dotnet test --project ./Test/%APPVEYOR_PROJECT_NAME%.Analyzer.Test -c %CONFIGURATION% -p:Platform=x64 --output Detailed || exit /b 1\n" >> run-tests.bat
+    printf "dotnet test --project ./Test/%APPVEYOR_PROJECT_NAME%.Analyzer.Test -c %CONFIGURATION% -p:Platform=x64 --output Detailed --filter TestCategory!=Analyzer || exit /b 1\n" >> run-tests.bat
   - |-
     printf ".\packages\CodecovUploader.%codecov_uploader_version%\Tools\Codecov.exe -f ""Coverage-%APPVEYOR_PROJECT_NAME%.xml""\n" > after-test.bat
     printf ".\packages\ReportGenerator.%report_generator_version%\Tools\Net8.0\ReportGenerator.exe ""-reports:Coverage-%APPVEYOR_PROJECT_NAME%.xml"" -targetdir:.\CoverageReports ""-assemblyfilters:-Microsoft*;+CSharpV.Adpt.Pattern"" ""-filefilters:-*.g.cs;-*C-Sharp-V.StrykerTools*"" -reporttypes:textsummary || exit /b 1\n" >> after-test.bat
