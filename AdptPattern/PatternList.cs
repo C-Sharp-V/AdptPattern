@@ -166,7 +166,7 @@ public sealed partial class PatternList
     {
         int End = text.IndexOf('|', index + 1);
 
-        placeholder = End.IsFound ? text[index..(End + 1)] : string.None;
+        placeholder = End.IsFound ? text[index..(End + 1)] : Always.EmptyString;
         return placeholder == PatternNormalizer.ReceiverPlaceholder || PatternNormalizer.IsParameterPlaceholder(placeholder.AsSpan());
     }
 
