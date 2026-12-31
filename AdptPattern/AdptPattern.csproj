@@ -84,7 +84,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="C-Sharp-V.StrykerTools" Version="1.6.0" PrivateAssets="All" />
+        <PackageReference Include="C-Sharp-V.StrykerTools" Version="1.7.0" PrivateAssets="All" />
     </ItemGroup>
 
     <!-- System.Collections.Immutable stays at the version that Roslyn 5.3 uses, since a compiler loads its own version for the analyzers. -->
